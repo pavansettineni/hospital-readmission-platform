@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_cms_readmissions
+    description: "Cleaned and standardized CMS hospital readmissions data"
+    columns:
+      - name: FACILITY_ID
+        description: "Unique hospital identifier"
+        tests:
+          - not_null
+      - name: STATE
+        description: "Hospital state"
+        tests:
+          - not_null
+      - name: MEASURE_NAME
+        description: "Readmission measure type"
+        tests:
+          - not_null

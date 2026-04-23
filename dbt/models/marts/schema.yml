@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: fact_readmissions
+    description: "Fact table with risk scores and penalty estimates per hospital measure"
+    columns:
+      - name: FACILITY_ID
+        tests:
+          - not_null
+      - name: risk_tier
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['HIGH', 'MEDIUM', 'LOW']
+
+  - name: dim_hospital
+    description: "Dimension table with unique hospital details"
+    columns:
+      - name: FACILITY_ID
+        tests:
+          - not_null
+          - unique
